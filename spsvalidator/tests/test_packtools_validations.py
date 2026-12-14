@@ -1,9 +1,9 @@
 """
 Verifica que validate_sps_zip exercita todos os grupos de validação
-definidos no packtools 4.19.1 xml_validator.py.
+definidos no packtools 4.19.3 xml_validator.py.
 
 Três camadas de testes:
-  1. Versão       — packtools 4.19.1 está instalada.
+  1. Versão       — packtools 4.19.3 está instalada.
   2. Cobertura    — cada função validate_* é chamada por validate_sps_zip.
   3. Comportamento — grupos novos no 4.16.x detectam problemas em XML real.
   4. Regressão    — bugs corrigidos no packtools#1230 (TypeError em validate_secs,
@@ -222,11 +222,11 @@ def test_fig_sem_id_reporta_issue(tmp_path):
     assert "fig" in _rows_groups(result)
 
 
-def test_graphic_sem_alt_text_reporta_issue_uma_vez(tmp_path):
-    """<graphic> sem <alt-text> → uma issue, no grupo accessibility.
+def test_graphic_sem_alt_text_nao_reporta_issue(tmp_path):
+    """<graphic> sem <alt-text> → nenhuma issue.
 
-    Até o packtools 4.18.3 a falta de descrição também aparecia no grupo fig;
-    a partir do 4.19.0 o mesmo problema é informado uma vez só.
+    No packtools 4.19.3 a falta de descrição passou ao nível IGNORED, que
+    get_validation_results não reporta.
     """
     xml = _article(
         body="""
@@ -244,7 +244,7 @@ def test_graphic_sem_alt_text_reporta_issue_uma_vez(tmp_path):
         r for r in result["rows"]
         if "<alt-text>" in (r["message"] or "") and "fig01.tif" in r["message"]
     ]
-    assert [r["subject"] for r in alt_text] == ["accessibility"]
+    assert alt_text == []
 
 
 def test_fn_sem_fn_type_reporta_issue(tmp_path):
@@ -356,10 +356,10 @@ def test_abstract_sem_lang_reporta_issue(tmp_path):
 
 
 def test_packtools_version():
-    """packtools 4.19.1 deve estar instalada."""
+    """packtools 4.19.3 deve estar instalada."""
     import packtools
 
-    assert packtools.__version__ == "4.19.1"
+    assert packtools.__version__ == "4.19.3"
 
 
 # ---------------------------------------------------------------------------

@@ -146,14 +146,14 @@ def test_validate_sps_xml_with_pre_rows_have_file_line_and_translated_text(tmp_p
 
     result = validate_sps_xml_with_pre(xml_with_pre)
 
-    graphic_line = next(
-        number for number, text in enumerate(xml.splitlines(), start=1) if "<graphic" in text
+    contrib_line = next(
+        number for number, text in enumerate(xml.splitlines(), start=1) if "<contrib " in text
     )
-    rows = [r for r in result["rows"] if r["data"].get("xml") == '<graphic xlink:href="fig1.jpg">']
+    rows = [r for r in result["rows"] if r["data"].get("xml") == '<contrib contrib-type="author">']
     assert rows
     for row in rows:
-        assert row["data"]["line"] == graphic_line
-        assert row["message"].startswith(f"Line {graphic_line}: ")
+        assert row["data"]["line"] == contrib_line
+        assert row["message"].startswith(f"Line {contrib_line}: ")
         assert row["message"] == row["data"]["message"]
         assert row["advise"] == row["data"]["advice"]
         assert "msg_text" not in row["data"]

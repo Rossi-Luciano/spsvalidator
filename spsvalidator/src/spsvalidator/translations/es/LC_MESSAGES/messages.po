@@ -37,6 +37,26 @@ msgstr "PDF principal"
 msgid "Voltar ao histórico"
 msgstr "Volver al historial"
 
+#: src/spsvalidator/domain/validation.py
+#, python-format
+msgid "O XML menciona o idioma %(lang)s, mas o PDF desse idioma não está no pacote."
+msgstr "El XML menciona el idioma %(lang)s, pero el PDF de ese idioma no está en el paquete."
+
+#: src/spsvalidator/domain/validation.py
+#, python-format
+msgid "Adicione ao pacote o PDF do idioma %(lang)s ou retire do XML a referência a esse idioma."
+msgstr "Agregue al paquete el PDF del idioma %(lang)s o quite del XML la referencia a ese idioma."
+
+#: src/spsvalidator/domain/validation.py
+#, python-format
+msgid "O XML menciona o arquivo %(name)s, mas ele não está no pacote."
+msgstr "El XML menciona el archivo %(name)s, pero no está en el paquete."
+
+#: src/spsvalidator/domain/validation.py
+#, python-format
+msgid "Adicione ao pacote o arquivo %(name)s ou retire do XML a referência a ele."
+msgstr "Agregue al paquete el archivo %(name)s o quite del XML la referencia a él."
+
 #: src/spsvalidator/web/routes.py:206
 msgid "Selecione um arquivo .zip para validar."
 msgstr "Seleccione un archivo .zip para validar."

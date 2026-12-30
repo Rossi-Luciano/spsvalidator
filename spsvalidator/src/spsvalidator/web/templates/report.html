@@ -297,6 +297,24 @@
         color: #fff;
       }
 
+      .xml-filter {
+        min-width: 0;
+        flex: 0 1 300px;
+      }
+
+      .xml-filter select {
+        width: 100%;
+        min-height: 34px;
+        padding: 6px 8px;
+        border: 1px solid var(--border-strong);
+        border-radius: 5px;
+        background: var(--surface);
+        color: var(--text);
+        font-size: 12px;
+      }
+
+      .xml-filter select:focus { border-color: var(--focus); outline-offset: 0; }
+
       .search {
         position: relative;
         width: min(340px, 100%);
@@ -643,6 +661,7 @@
         .summary-item:nth-child(2n) { border-right: 0; }
 
         .toolbar { align-items: stretch; flex-direction: column; }
+        .xml-filter { flex: none; }
         .search { width: 100%; max-width: none; }
 
         .category-body { padding-left: 18px; }
@@ -755,6 +774,16 @@
           </button>
           {% endfor %}
         </div>
+        {% if xml_counts|length > 1 %}
+        <form method="get" class="xml-filter" autocomplete="off">
+          <select id="xml-filter" name="xml" aria-label="{{ _('Filtrar por arquivo XML') }}">
+            <option value="">{{ _("Todos os arquivos XML (%(count)s)", count=xml_counts|length) }}</option>
+            {% for name, count in xml_counts.items() %}
+            <option value="{{ name }}" {% if name == selected_xml %}selected{% endif %}>{{ name }} ({{ count }})</option>
+            {% endfor %}
+          </select>
+        </form>
+        {% endif %}
         <label class="search">
           <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
           <span hidden>{{ _("Buscar no relatório") }}</span>
@@ -1067,6 +1096,13 @@
         var searchInput = document.getElementById("report-search");
         if (searchInput) {
           searchInput.addEventListener("input", applyReportFilters);
+        }
+
+        var xmlFilter = document.getElementById("xml-filter");
+        if (xmlFilter) {
+          xmlFilter.addEventListener("change", function () {
+            xmlFilter.form.submit();
+          });
         }
       }
 

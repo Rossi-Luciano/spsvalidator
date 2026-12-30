@@ -56,3 +56,41 @@ def test_report_shows_xml_name_in_every_occurrence(client, accept_language, labe
     assert set(names) == set(XML_NAMES)
     assert len(names) == len(re.findall(r'class="occurrence"', html))
     assert f'<span class="field-label">{label}:</span> artigo-01.xml' in html
+
+
+def test_report_filtered_by_xml_shows_only_that_file(client):
+    url = _validate(client)
+
+    html = _html(client, f"{url}?xml=artigo-02.xml")
+
+    assert set(_xml_names(html)) == {"artigo-02.xml"}
+    assert '<option value="artigo-02.xml" selected>' in html
+
+
+def test_report_ignores_unknown_xml_filter(client):
+    url = _validate(client)
+
+    assert set(_xml_names(_html(client, f"{url}?xml=outro.xml"))) == set(XML_NAMES)
+
+
+@pytest.mark.parametrize(
+    "xml_names, has_filter", [(XML_NAMES, True), (XML_NAMES[:1], False)]
+)
+def test_xml_filter_appears_only_with_more_than_one_xml(client, xml_names, has_filter):
+    html = _html(client, _validate(client, xml_names))
+
+    assert ('<select id="xml-filter"' in html) is has_filter
+
+
+@pytest.mark.parametrize(
+    "accept_language, option",
+    [
+        ("pt-BR", "Todos os arquivos XML (2)"),
+        ("en", "All XML files (2)"),
+        ("es", "Todos los archivos XML (2)"),
+    ],
+)
+def test_xml_filter_is_translated(client, accept_language, option):
+    url = _validate(client)
+
+    assert option in _html(client, url, headers={"Accept-Language": accept_language})

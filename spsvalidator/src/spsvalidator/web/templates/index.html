@@ -205,6 +205,13 @@
 
       form { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 
+      #validate-form {
+        padding: 14px;
+        border: 2px dashed var(--border-strong);
+        border-radius: 6px;
+      }
+      #validate-form.is-dragging { border-color: var(--brand); background: var(--critical-soft); }
+
       label { color: var(--text-secondary); font-size: 13px; font-weight: 600; }
 
       input[type="text"],
@@ -334,11 +341,13 @@
         <h2>{{ _("Validar pacote SPS") }}</h2>
         <form method="post" action="/validate" enctype="multipart/form-data" id="validate-form">
           <input type="file" name="package_zip" accept=".zip" required />
+          <span class="muted">{{ _("ou arraste o arquivo .zip para esta área") }}</span>
           <button type="submit" id="validate-button" class="button button-primary">
             <span class="spinner" aria-hidden="true"></span>
             <span class="button-label">{{ _("Validar") }}</span>
           </button>
         </form>
+        <p id="drop-error" class="error" role="alert" hidden></p>
         {% if error_message %}
         <p class="error">{{ error_message }}</p>
         {% endif %}
@@ -440,6 +449,8 @@
       var csvSavedTemplate = {{ _("Arquivo salvo em {path}")|tojson }};
       var csvFailedMessage = {{ _("Falha ao baixar CSV.")|tojson }};
       var validatingLabel = {{ _("Validando...")|tojson }};
+      var dropOneFileMessage = {{ _("Solte um arquivo .zip por vez.")|tojson }};
+      var dropZipOnlyMessage = {{ _("Apenas arquivos .zip SPS são suportados.")|tojson }};
 
       function bindValidateForm() {
         var form = document.getElementById("validate-form");
@@ -469,6 +480,65 @@
       }
 
       bindValidateForm();
+
+      function bindZipDrop() {
+        var form = document.getElementById("validate-form");
+        var input = form.querySelector("input[name='package_zip']");
+        var error = document.getElementById("drop-error");
+
+        function hasFiles(event) {
+          return !!event.dataTransfer && Array.from(event.dataTransfer.types).includes("Files");
+        }
+
+        function showError(message) {
+          error.textContent = message;
+          error.hidden = !message;
+        }
+
+        window.addEventListener("dragover", function (event) {
+          if (!hasFiles(event)) {
+            return;
+          }
+          event.preventDefault();
+          var inside = form.contains(event.target);
+          event.dataTransfer.dropEffect = inside ? "copy" : "none";
+          form.classList.toggle("is-dragging", inside);
+        });
+
+        window.addEventListener("dragleave", function (event) {
+          if (!event.relatedTarget) {
+            form.classList.remove("is-dragging");
+          }
+        });
+
+        window.addEventListener("drop", function (event) {
+          if (!hasFiles(event)) {
+            return;
+          }
+          event.preventDefault();
+          form.classList.remove("is-dragging");
+          if (!form.contains(event.target)) {
+            return;
+          }
+          var files = event.dataTransfer.files;
+          if (files.length !== 1) {
+            showError(dropOneFileMessage);
+            return;
+          }
+          if (!files[0].name.toLowerCase().endsWith(".zip")) {
+            showError(dropZipOnlyMessage);
+            return;
+          }
+          input.files = files;
+          showError("");
+        });
+
+        input.addEventListener("change", function () {
+          showError("");
+        });
+      }
+
+      bindZipDrop();
 
       function bindTabs() {
         var tabs = document.querySelectorAll(".tab");

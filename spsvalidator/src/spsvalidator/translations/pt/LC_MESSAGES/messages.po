@@ -228,6 +228,14 @@ msgstr ""
 msgid "Arquivo salvo em {path}"
 msgstr ""
 
+#: src/spsvalidator/web/templates/index.html
+msgid "ou arraste o arquivo .zip para esta área"
+msgstr ""
+
+#: src/spsvalidator/web/templates/index.html
+msgid "Solte um arquivo .zip por vez."
+msgstr ""
+
 #: src/spsvalidator/web/templates/index.html:413
 msgid "Falha ao baixar CSV."
 msgstr ""

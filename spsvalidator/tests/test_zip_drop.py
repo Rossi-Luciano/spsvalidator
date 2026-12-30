@@ -38,3 +38,4 @@ def test_index_offers_zip_drop_and_keeps_file_button(
     assert hint in html
     assert one_file_message in html
     assert '<input type="file" name="package_zip" accept=".zip" required />' in html
+    assert '<input type="file" id="zip-drop" multiple' in html

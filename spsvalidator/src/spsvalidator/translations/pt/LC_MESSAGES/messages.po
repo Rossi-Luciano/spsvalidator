@@ -33,6 +33,10 @@ msgstr ""
 msgid "PDF principal"
 msgstr ""
 
+#: src/spsvalidator/web/routes.py
+msgid "Voltar ao histórico"
+msgstr ""
+
 #: src/spsvalidator/web/routes.py:206
 msgid "Selecione um arquivo .zip para validar."
 msgstr ""
@@ -215,6 +219,40 @@ msgstr ""
 msgid "Arquivo XML"
 msgstr ""
 
+#: src/spsvalidator/web/templates/_articles_list.html
+#, python-format
+msgid "Filtrando por pacote: %(name)s"
+msgstr ""
+
+#: src/spsvalidator/web/templates/_articles_list.html
+msgid "Limpar filtro"
+msgstr ""
+
+#: src/spsvalidator/web/templates/_articles_list.html
+msgid "Data da validação"
+msgstr ""
+
+#: src/spsvalidator/web/templates/_articles_list.html
+msgid "OK"
+msgstr ""
+
+#: src/spsvalidator/web/templates/_articles_list.html
+msgid "Com ocorrências"
+msgstr ""
+
+#: src/spsvalidator/web/templates/_articles_list.html
+msgid "Nenhum artigo encontrado com esse filtro."
+msgstr ""
+
+#: src/spsvalidator/web/templates/_articles_list.html
+msgid "Nenhum artigo validado ainda."
+msgstr ""
+
+#: src/spsvalidator/web/templates/_articles_list.html
+#, python-format
+msgid "Página %(page)s de %(total_pages)s (%(total)s artigos)"
+msgstr ""
+
 #: src/spsvalidator/web/templates/index.html:382
 msgid "Título"
 msgstr ""
@@ -230,6 +268,27 @@ msgstr ""
 
 #: src/spsvalidator/web/templates/index.html:413
 msgid "Falha ao baixar CSV."
+msgstr ""
+
+#: src/spsvalidator/web/templates/index.html
+msgid "Encerrar SPS Validator"
+msgstr ""
+
+#: src/spsvalidator/web/templates/index.html
+#, python-format
+msgid "Servidor em execução em %(url)s"
+msgstr ""
+
+#: src/spsvalidator/web/templates/index.html
+msgid "Encerrar o SPS Validator? O servidor local será finalizado e esta aba deixará de funcionar."
+msgstr ""
+
+#: src/spsvalidator/web/templates/index.html
+msgid "SPS Validator encerrado. Você já pode fechar esta aba."
+msgstr ""
+
+#: src/spsvalidator/web/templates/index.html
+msgid "Não foi possível encerrar o servidor."
 msgstr ""
 
 #: src/spsvalidator/web/templates/index.html:414

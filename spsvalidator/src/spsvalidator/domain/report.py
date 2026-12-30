@@ -55,6 +55,11 @@ def _unique_guides(rows: list[dict]) -> list[str]:
     return guides
 
 
+def _xml_name(row: dict) -> str | None:
+    package = row.get("package")
+    return f"{package}.xml" if package else None
+
+
 def _occurrence_key(*parts: str) -> str:
     """Chave estavel por ocorrencia, usada pelo relatorio HTML para lembrar
     (via localStorage do navegador) quais itens ja foram marcados como corrigidos."""
@@ -72,6 +77,7 @@ def _group_by_message(rows: list[dict], severity: str, category: str) -> list[di
         occurrences = [
             {
                 "key": _occurrence_key(severity, category, message, row.get("advise") or "", str(index)),
+                "xml_name": _xml_name(row),
                 "advise": row.get("advise"),
                 "details": _technical_details(row.get("data")),
             }

@@ -179,3 +179,17 @@ def test_build_grouped_report_reads_guide_from_data_and_skips_empty():
     ]
     problems = build_grouped_report(rows)[0]["categories"][0]["problems"]
     assert {p["message"]: p["guides"] for p in problems} == {"m": ["from data"], "other": []}
+
+
+def test_build_grouped_report_shows_xml_name_of_each_occurrence():
+    rows = [
+        {**_row("ERROR", "fig", message="no @id"), "package": "artigo-01"},
+        {**_row("ERROR", "fig", message="no @id"), "package": "artigo-02"},
+        {**_row("ERROR", "fig", message="no @id"), "package": None},
+    ]
+    problem = build_grouped_report(rows)[0]["categories"][0]["problems"][0]
+    assert [o["xml_name"] for o in problem["occurrences"]] == [
+        "artigo-01.xml",
+        "artigo-02.xml",
+        None,
+    ]

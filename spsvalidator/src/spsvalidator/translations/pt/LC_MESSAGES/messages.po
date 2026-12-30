@@ -229,6 +229,18 @@ msgid "Arquivo salvo em {path}"
 msgstr ""
 
 #: src/spsvalidator/web/templates/index.html
+msgid "Escolher arquivo"
+msgstr ""
+
+#: src/spsvalidator/web/templates/index.html
+msgid "Nenhum arquivo escolhido"
+msgstr ""
+
+#: src/spsvalidator/web/templates/index.html
+msgid "Escolha um arquivo .zip."
+msgstr ""
+
+#: src/spsvalidator/web/templates/index.html
 msgid "ou arraste o arquivo .zip para esta área"
 msgstr ""
 

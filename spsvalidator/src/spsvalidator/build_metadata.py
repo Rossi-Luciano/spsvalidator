@@ -4,13 +4,13 @@ import platform
 
 from flask_babel import gettext
 
-from spsvalidator import build_info
-from spsvalidator.version import is_running_from_source
+from spsvalidator.version import is_running_from_source, load_build_info
 
 
 def get_footer_build_label() -> str:
+    build_info = None if is_running_from_source() else load_build_info()
     if (
-        not is_running_from_source()
+        build_info is not None
         and build_info.BUILD_MACOS_VERSION != "development"
         and build_info.BUILD_PLATFORM == "macOS"
         and platform.system() == "Darwin"
